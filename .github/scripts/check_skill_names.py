@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check that the skill names only tools, parameters and models the hosted server has.
+"""Check that the skill names only tools, parameters and model ids the hosted server has.
 
 .github/hosted-tools.json is the hosted server's tool list, names and allowed values only.
+Names written as code are checked, each against all the tools together. A model's name in
+prose, such as Meshy 7, is not.
 
   check_skill_names.py                         check skills/ and mcp_config.json against it
   check_skill_names.py --update tools.json     rewrite it from a saved tools/list response, asked
@@ -113,7 +115,7 @@ def main():
     for problem in problems:
         print(problem, file=sys.stderr)
     if not problems:
-        print("Every tool, parameter and model the skill names is in the hosted server's tool list.")
+        print("Every tool, parameter and model id the skill writes as code is in the hosted server's tool list.")
     return 1 if problems else 0
 
 
