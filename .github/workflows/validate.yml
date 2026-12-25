@@ -35,6 +35,12 @@ jobs:
           agy --version
           agy plugin validate --strict .
 
+      # Refresh .github/hosted-tools.json when the hosted server's tools change: see the script.
+      - name: Check the skill against the hosted server's tool list
+        run: |
+          python3 .github/scripts/test_check_skill_names.py
+          python3 .github/scripts/check_skill_names.py
+
       - name: Check that the version, changelog and release tag agree
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
