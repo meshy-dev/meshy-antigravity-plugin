@@ -5,18 +5,19 @@
 ### Fixed
 
 - The skill no longer recommends `meshy-6-lite`, which the hosted server's create tools don't accept.
-- The skill says that `get_balance` prices geometry by model, including `meshy-t2.5`, and the
-  texture resolutions up to 8K. It used to say those prices weren't listed.
+- The skill quotes `get_balance`'s prices by geometry model and by texture resolution, `meshy-t2.5`
+  and 8K among them, instead of calling them unlisted.
 - The README and the setup dialog say what the plugin needs: a Meshy API key, which takes a Meshy
   Pro plan or higher to create.
 
 ### Added
 
 - The skill covers remeshing, rigging, animation, motion from a video, and a model from 2 to 4
-  pictures. It passes a character's height when it rigs one, puts several actions such as walk and
-  run in one file with a named clip for each, and says which models `remesh_model` refuses.
-- A check in CI that every tool, parameter and model the skill names is in the hosted server's tool
-  list, saved in `.github/hosted-tools.json`.
+  pictures. It rigs a character only after `check_rigging` finds it riggable, and passes its
+  height. It uses the walking and running animations that come with a rig, puts several actions in
+  one file with a named clip for each, and says which models `remesh_model` refuses.
+- A check in CI that every tool, parameter and model id the skill writes as code is in the hosted
+  server's tool list, saved in `.github/hosted-tools.json`.
 
 ### Changed
 
