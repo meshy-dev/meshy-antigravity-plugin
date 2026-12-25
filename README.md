@@ -1,14 +1,14 @@
 # Meshy for Antigravity
 
-Generate 3D models with [Meshy](https://www.meshy.ai) from Antigravity: text or image to 3D, texturing, reference image generation, and download as GLB, FBX, OBJ or USDZ.
+Generate 3D models with [Meshy](https://www.meshy.ai) from Antigravity: text or image to 3D, texturing, remeshing, rigging and animation, reference image generation, and download as GLB, FBX, OBJ, USDZ, STL, 3MF or BLEND.
 
 The plugin connects to Meshy's hosted MCP server (`https://mcp.meshy.ai/mcp`) and bundles the `meshy` skill, which plans each job, shows the credit cost and waits for your confirmation before any paid step.
 
 ## Requirements
 
-- A paid Meshy plan with credits. Generation spends your Meshy credits.
-- A Meshy API key from the [Developer Console](https://www.meshy.ai/developers/keys), without an IP allowlist. The hosted server refuses keys restricted to an IP allowlist.
+- A Meshy API key from the [Developer Console](https://www.meshy.ai/developers/keys), without an IP allowlist. Creating a key needs a Meshy Pro plan or higher. The hosted server refuses keys restricted to an IP allowlist.
 - Antigravity App or Antigravity CLI. No Node.js or local install is needed.
+- Meshy credits. Generation spends them.
 
 ## Setup
 
@@ -26,9 +26,9 @@ Never paste an API key into the chat.
 
 ## Costs and approvals
 
-Before any paid step the skill shows the tools, models and credits involved and waits for an explicit yes. Reads (`get_balance`, `get_task`, `list_tasks`) and uploads are free. `download_model` spends no credits, but each download counts toward your plan's monthly download limit where it has one.
+Before any paid step the skill shows the tools, models and credits involved and waits for an explicit yes. Reads (`get_balance`, `get_account`, `get_task`, `list_tasks`, `list_animations`) and uploads are free. `download_model` spends no credits, but each download counts toward your plan's monthly download limit where it has one.
 
-The skill quotes the prices `get_balance` returns: each generation at its default settings, plus texturing by model and resolution. For anything not listed there it says the price isn't listed. Full price list: https://docs.meshy.ai/en/api/pricing
+The skill quotes the prices `get_balance` returns: geometry by model, texturing by model and resolution, and the other tools such as remeshing, rigging and animation. For anything that has no listed price it says so. No tool reports the credits a finished task used, so the skill repeats the price you agreed to. Full price list: https://docs.meshy.ai/en/api/pricing
 
 To send a local image or save a model, the agent runs `curl`. Antigravity asks you to approve each command unless you allow it.
 
@@ -36,7 +36,7 @@ To send a local image or save a model, the agent runs `curl`. Antigravity asks y
 
 - **401 / key rejected**: the key is mistyped or revoked. Create a new key and update it under Customizations → Installed → Meshy.
 - **403 ip_not_authorized**: the key is restricted to an IP allowlist, which the hosted server does not accept. Create a key without one.
-- **402 plan_upgrade_required**: generation needs a paid Meshy plan.
+- **Your plan doesn't cover a request or a download**: Meshy decides this for each request. `get_account` shows the options your plan allows. Saving a file may need a paid plan or extra downloads.
 - **429**: the hosted server allows 20 requests per second per key. Wait and retry.
 - **Task still running**: ask the agent to keep polling the same task instead of starting a new one.
 - **RESOURCE_EXHAUSTED (code 429) from the model**: that is Antigravity's own model quota, not Meshy. Your Meshy task keeps running. When the quota resets, ask the agent to check the task and download it.
