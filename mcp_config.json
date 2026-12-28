@@ -3,7 +3,7 @@
     "meshy": {
       "serverUrl": "https://mcp.meshy.ai/mcp",
       "headers": { "Authorization": "Bearer ${MESHY_API_KEY}" },
-      "disabledTools": ["open_meshy_studio", "show_model", "app_image_to_3d"],
+      "disabledTools": ["open_meshy_studio", "show_model", "app_image_to_3d", "app_image_to_image"],
       "variables": [
         {
           "name": "MESHY_API_KEY",

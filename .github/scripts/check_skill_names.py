@@ -59,7 +59,18 @@ def check(root):
             if parameter in MODEL_PARAMETERS:
                 models.update(values)
 
+    known_tools = set(tool_list["card_tools"]) | set(tool_list["tools"])
     problems = []
+    disabled_non_card = set()
+    for server, config in servers.items():
+        disabled = config.get("disabledTools", [])
+        disabled_set = set(disabled)
+        problems += [f"mcp_config.json: {server} does not disable card tool {t}"
+                     for t in tool_list["card_tools"] if t not in disabled_set]
+        problems += [f"mcp_config.json: {server} disables {t}, which is not in the hosted server's tool list"
+                     for t in disabled if t not in known_tools]
+        disabled_non_card |= disabled_set & set(tool_list["tools"])
+
     for path in sorted((root / "skills").rglob("*.md")):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             where = f"{path.relative_to(root)}:{number}"
@@ -67,9 +78,8 @@ def check(root):
             problems += [f"{where}: the hosted server takes no model {m}" for m in sorted(used_models - models)]
             problems += [f"{where}: the hosted server has no tool, parameter, value or result field {n}"
                          for n in sorted(used_names - names)]
-    for server, config in servers.items():
-        problems += [f"mcp_config.json: {server} disables {t}, which is not one of the server's card tools"
-                     for t in config.get("disabledTools", []) if t not in tool_list["card_tools"]]
+            problems += [f"{where}: tool {t} is disabled in mcp_config.json"
+                         for t in sorted(used_names & disabled_non_card)]
     return problems
 
 

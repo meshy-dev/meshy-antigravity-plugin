@@ -16,6 +16,7 @@ TOOLS_LIST = {"result": {"tools": [
     {"name": "image_to_3d", "inputSchema": {"properties": {
         "ai_model": {"enum": ["latest", "meshy-7.1"]}, "pose_mode": {"enum": ["t-pose"]}, "wait_seconds": {}}}},
     {"name": "show_model", "inputSchema": {"properties": {"card_only": {}}}},
+    {"name": "app_image_to_image", "inputSchema": {"properties": {"card_only": {}}}},
 ]}}
 
 
@@ -26,9 +27,9 @@ class CheckSkillNames(unittest.TestCase):
         self.root = Path(folder.name)
         (self.root / ".github").mkdir()
         (self.root / "skills/meshy").mkdir(parents=True)
-        self.write(".github/hosted-tools.json", json.dumps({"card_tools": ["show_model"], "tools": {}}))
+        self.write(".github/hosted-tools.json", json.dumps({"card_tools": ["show_model", "app_image_to_image"], "tools": {}}))
         self.write("tools.json", json.dumps(TOOLS_LIST))
-        self.config(["show_model"])
+        self.config(["show_model", "app_image_to_image"])
         checker.update(self.root, self.root / "tools.json")
 
     def write(self, path, text):
@@ -55,10 +56,29 @@ class CheckSkillNames(unittest.TestCase):
 
     def test_card_tools_are_not_for_the_skill(self):
         self.assertEqual(len(self.problems("Call `show_model`.\n")), 1)
+        self.assertEqual(len(self.problems("Call `app_image_to_image`.\n")), 1)
 
-    def test_disabled_tools_are_card_tools(self):
-        self.config(["show_model", "image_to_3d"])
-        self.assertEqual(len(self.problems("")), 1)
+    def test_omitted_card_tool_fails(self):
+        self.config(["show_model"])
+        problems = self.problems("")
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("app_image_to_image", problems[0])
+
+        self.config([])
+        self.assertEqual(len(self.problems("")), 2)
+
+    def test_disabled_tools_allow_other_known_tools_not_used_by_skill(self):
+        self.config(["show_model", "app_image_to_image", "get_balance"])
+        self.assertEqual(self.problems("Call `image_to_3d`.\n"), [])
+
+        problems = self.problems("Call `get_balance`.\n")
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("get_balance", problems[0])
+
+        self.config(["show_model", "app_image_to_image", "not_a_tool"])
+        problems = self.problems("")
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("not_a_tool", problems[0])
 
 
 if __name__ == "__main__":
