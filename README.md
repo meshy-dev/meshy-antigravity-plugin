@@ -6,17 +6,19 @@ The plugin connects to Meshy's hosted MCP server (`https://mcp.meshy.ai/mcp`) an
 
 ## Requirements
 
-- A Meshy API key from the [Developer Console](https://www.meshy.ai/developers/keys), without an IP allowlist. Creating a key needs a Meshy Pro plan or higher. The hosted server refuses keys restricted to an IP allowlist.
+- A Meshy account, on any plan. Your plan decides which options and downloads you get. No API key is needed.
 - Antigravity App or Antigravity CLI. No Node.js or local install is needed.
 - Meshy credits. Generation spends them.
 
 ## Setup
 
-1. Install the plugin. It stays disabled until configured.
-2. Turn it on under **Customizations → Installed → Meshy** (in the CLI: `/plugin`, then space). Antigravity opens a setup dialog asking for your Meshy API key, with a link to create one.
+1. Install the plugin.
+2. Open **Plugins → Installed → Meshy** and sign in. In the CLI, run `/plugin`, expand **meshy** under Installed, and choose **Sign in**. Older versions of the app call Plugins **Customizations**. Antigravity opens Meshy in your browser, where you sign in and allow access.
 3. Ask: "What's my Meshy credit balance?"
 
-Never paste an API key into the chat.
+**Updating from 0.1:** sign in once, as in step 2. The plugin no longer uses the API key you saved. If you made the key only for this plugin, delete it in the [Developer Console](https://www.meshy.ai/developers/keys).
+
+To keep using an API key, add the server yourself instead of this plugin: see [Connect with an API key](https://docs.meshy.ai/en/api/remote-mcp).
 
 ## Try it
 
@@ -34,17 +36,16 @@ To send a local image or save a model, the agent runs `curl`. Antigravity asks y
 
 ## Troubleshooting
 
-- **401 / key rejected**: the key is mistyped or revoked. Create a new key and update it under Customizations → Installed → Meshy.
-- **403 ip_not_authorized**: the key is restricted to an IP allowlist, which the hosted server does not accept. Create a key without one.
+- **401, or the Meshy tools don't appear**: you aren't signed in, or the sign-in expired. Sign in again under Plugins → Installed → Meshy, then start a new chat.
 - **Your plan doesn't cover a request or a download**: Meshy decides this for each request. `get_account` shows the options your plan allows. Saving a file may need a paid plan or extra downloads.
-- **429**: the hosted server allows 20 requests per second per key. Wait and retry.
+- **429**: too many requests at once. Wait and retry. See [Rate limits](https://docs.meshy.ai/en/api/rate-limits).
 - **Task still running**: ask the agent to keep polling the same task instead of starting a new one.
 - **RESOURCE_EXHAUSTED (code 429) from the model**: that is Antigravity's own model quota, not Meshy. Your Meshy task keeps running. When the quota resets, ask the agent to check the task and download it.
 - **FBX arrives as a .zip**: the zip holds the FBX file and its texture images. Keep them together.
 
 ## Data and privacy
 
-Prompts, images and models you send are processed by Meshy under the [Privacy Policy](https://www.meshy.ai/privacy-policy) and [Terms](https://www.meshy.ai/terms-of-use). A local image goes only to Meshy: the agent uploads it to Meshy's own storage with `create_upload`, never to another host. The key is stored by Antigravity, never in this repository.
+Prompts, images and models you send are processed by Meshy under the [Privacy Policy](https://www.meshy.ai/privacy-policy) and [Terms](https://www.meshy.ai/terms-of-use). A local image goes only to Meshy: the agent uploads it to Meshy's own storage with `create_upload`, never to another host. Antigravity stores the sign-in on your computer. To disconnect it, open your Meshy account settings, go to **Authorized Apps** and click **Revoke**.
 
 ## Support
 
