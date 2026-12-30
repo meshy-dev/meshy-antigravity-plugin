@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0] - Unreleased
+
+### Changed
+
+- The plugin signs in to Meshy in the browser instead of asking for an API key. It works with a
+  Meshy account on any plan; creating a key took a Pro plan or higher. After updating from 0.1,
+  sign in once: the saved API key is no longer used.
+- The plugin is on as soon as it is installed. The setup dialog for the key is gone.
+
 ## [0.1.1] - Unreleased
 
 ### Fixed

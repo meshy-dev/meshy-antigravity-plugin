@@ -28,7 +28,7 @@ Use only this plugin's `meshy` MCP connection. Every generation spends the user'
 
 - `request_id`: write a new random version-4 UUID yourself for every new generation, without running a command for it, and never a pattern such as `a1b2c3d4-e5f6-…` or one used before. One id makes at most one task in 30 days: a repeated id answers with the earlier task.
 - After a timeout or network error, repeat the same call with the same arguments and the same `request_id`; a new id can start and charge a second task. If you no longer have the id, check `list_tasks` before creating again.
-- Never ask the user to paste an API key into the chat. The key lives in the plugin's setup dialog only.
+- The user signs in to Meshy in their browser. If the Meshy tools are missing or a call fails with a sign-in error, ask them to sign in under Plugins → Installed → Meshy (in the CLI: `/plugin`), then start a new chat. Never ask for an API key or a password.
 - A local image is a workspace file. Send it only to Meshy: call `create_upload` (purpose `image`, its format and exact size in bytes), PUT the file once to `upload_url` with exactly `upload_headers`, then pass `upload_id` as `image_upload_id` (`image_upload_ids` for several pictures, `texture_image_upload_id` for a texture). Never put a user's file on any other host to get a URL, and don't use `image_file`, which only works in ChatGPT.
 - Keep Antigravity's default Ask permission for Meshy tools.
 - Download links expire; fetch a fresh one with `download_model` when a link fails.

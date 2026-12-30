@@ -7,7 +7,7 @@ prose, such as Meshy 7, is not.
 
   check_skill_names.py                         check skills/ and mcp_config.json against it
   check_skill_names.py --update tools.json     rewrite it from a saved tools/list response, asked
-                                               for as the plugin connects (with an API key)
+                                               for as the plugin connects (signed in)
 
 After an update, run the check and fix what it reports.
 """

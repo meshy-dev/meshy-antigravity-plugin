@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "meshy",
   "displayName": "Meshy",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Generate 3D models from text or images with Meshy, then texture them and download game-ready GLB, FBX, OBJ and USDZ files, using your Meshy credits.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
